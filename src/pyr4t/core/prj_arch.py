@@ -278,10 +278,15 @@ __all__ = ['Example']
 """
                     content = f'''\
 """This module provides the main interface for {self.package_name}.
-{sub_cont1 if project_type == "lib" else ""}Version: {self.proj_version}"""
+{sub_cont1 if project_type == "lib" else ""}Version: {self.proj_version}
+
+from importlib.metadata import PackageNotFoundError, version"""
 
 {sub_cont2 if project_type == "lib" else ""}
-__version__ = "{self.proj_version}"
+try:
+    __version__ = version("{self.package_name}")
+except PackageNotFoundError:
+    __version__ = "0.1.0"
 '''
 
                 elif proj_dir.name == "cli":
